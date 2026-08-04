@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import apiBase from "../lib/apiBase";
 
 export default function UrlList({ refreshKey }) {
   const [urls, setUrls] = useState([]);
@@ -7,7 +8,7 @@ export default function UrlList({ refreshKey }) {
   useEffect(() => {
     const loadUrls = async () => {
       try {
-        const response = await fetch("/api/urls");
+        const response = await fetch(`${apiBase}/api/urls`);
         const data = await response.json();
         if (!response.ok) {
           throw new Error(data.error || "Unable to load URLs");
